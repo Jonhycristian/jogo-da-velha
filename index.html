@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Online | Jogo da Velha Premium</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Jogue o melhor Jogo da Velha online. Modo Clássico, Infinito e contra IA. Multiplayer em tempo real.">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seusite.netlify.app/">
+    <meta property="og:title" content="Tic-Tac-Toe Online | Jogo da Velha Premium">
+    <meta property="og:description" content="Jogue o melhor Jogo da Velha online. Multiplayer em tempo real com ranking.">
+    <meta property="og:image" content="img/logo02.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Tic-Tac-Toe Online | Jogo da Velha Premium">
+    <meta property="twitter:image" content="img/logo02.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="img/logo.png" alt="Logo Tic-Tac-Toe" class="main-logo">
+        </div>
+        <nav>
+            <div id="user-info" class="hidden">
+                <span id="username-display"></span>
+                <span id="elo-display">ELO: 1000</span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Tela de Login/Lobby -->
+        <section id="lobby" class="screen active">
+            <h1>Escolha seu Modo</h1>
+            <div class="modes-grid">
+                <button class="mode-card" data-mode="classic">
+                    <h2>Modo Clássico</h2>
+                    <p>O tradicional 3x3 que você conhece.</p>
+                </button>
+                <button class="mode-card" data-mode="infinite">
+                    <h2>Modo Infinito</h2>
+                    <p>Apenas 3 peças permitidas. A mais antiga some!</p>
+                </button>
+            </div>
+            
+            <div class="auth-box">
+                <input type="text" id="username-input" placeholder="Seu Nome">
+                <button id="play-online-btn" class="primary-btn">Jogar Online</button>
+                <button id="play-ai-btn" class="secondary-btn">Jogar contra IA</button>
+            </div>
+        </section>
+
+        <!-- Tela de Matchmaking -->
+        <section id="matchmaking" class="screen hidden">
+            <div class="loader"></div>
+            <h2>Procurando Oponente...</h2>
+            <p id="matchmaking-timer">00:00</p>
+            <button id="cancel-queue-btn">Cancelar</button>
+        </section>
+
+        <!-- Tela de Jogo -->
+        <section id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="player-tag p1 active">
+                    <span class="symbol">X</span>
+                    <span class="name">Você</span>
+                </div>
+                <div class="vs">VS</div>
+                <div class="player-tag p2">
+                    <span class="symbol">O</span>
+                    <span class="name">Oponente</span>
+                </div>
+            </div>
+
+            <div id="board" class="board">
+                <!-- Grid 3x3 -->
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+                
+                <!-- Marca d'água -->
+                <div class="board-watermark"></div>
+            </div>
+
+            <div class="game-footer">
+                <p id="game-status">Sua Vez!</p>
+                <button id="quit-btn">Sair da Partida</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Resultado -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="result-title">Vitória!</h2>
+            <p id="result-msg">Você venceu a partida.</p>
+            <button id="rematch-btn">Jogar Novamente</button>
+            <button id="back-lobby-btn">Voltar ao Lobby</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

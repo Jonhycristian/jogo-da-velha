@@ -1,0 +1,5 @@
+node_modules/
+.env
+temp_repo/
+dist/
+.DS_Store
