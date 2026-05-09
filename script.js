@@ -1,5 +1,18 @@
 // Configurações e Estado Global
-const socket = io('http://localhost:3000', { autoConnect: false });
+const socket = io(`http://${window.location.hostname}:3000`, { 
+    autoConnect: false,
+    transports: ['websocket', 'polling']
+});
+
+socket.on('connect', () => {
+    console.log("Conectado ao servidor!");
+});
+
+socket.on('connect_error', (err) => {
+    console.error("Erro de conexão:", err.message);
+    alert("Erro ao conectar ao servidor: " + err.message);
+});
+
 let currentMode = 'classic';
 let isOnline = false;
 let gameRoom = null;
